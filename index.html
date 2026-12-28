@@ -24,6 +24,9 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,49px);
 
 /* Cnoty — skrócona biblioteka */
 .virtue-guide{padding:16px;margin:12px 0 16px}.virtue-guide h2{font-size:23px;margin-bottom:8px}.virtue-guide p{font-size:14px;line-height:1.55}.virtue-guide p+p{margin-top:8px}.virtue-cards{display:grid;gap:12px}.virtue-card{padding:16px}.virtue-card.entry{border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:6px}.virtue-card .entry-text h3{font-family:Georgia,serif;font-size:23px;font-weight:400}.virtue-card .entry-text p{margin:7px 0 0}.virtue-card .virtue-examples{color:var(--ink)}.virtue-card .virtue-question{padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--ink);margin-top:10px}.virtue-status{color:var(--accent);font-size:12px;font-weight:650;margin-bottom:2px}.virtue-hero-definition{margin:6px 0 8px!important;color:var(--ink)!important;font-size:15px!important}.virtue-hero-actions{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;margin-top:3px}.virtue-hero-actions .btn{min-height:44px;font-size:13px}.virtue-link-panel{margin-bottom:12px}
+
+/* Powroty do refleksji */
+.review-home{margin:0 0 16px;padding:15px}.review-home .row{flex-wrap:nowrap}.review-home h3{line-height:1.3}.review-home p{margin:6px 0 10px}.review-home-due{border-color:var(--accent);background:var(--soft)}.review-home .btn{flex:none}.review-list button{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--line);min-height:56px}.review-list button:first-child{border-top:0}.review-list button div{flex:1;min-width:0}.review-list strong{display:block;overflow-wrap:anywhere;line-height:1.4}.review-list button .icon{flex:none;color:var(--accent)}.review-list .muted{margin:5px 0 0}.review-source{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:11px;padding:13px;font-size:15px;line-height:1.6;margin:12px 0}.review-detail{margin:16px 0}.review-detail h2{margin-bottom:8px}.review-detail textarea{min-height:93px}.review-actions{display:grid;gap:9px;margin:12px 0}.review-small{margin:7px 0 1px;padding:7px 10px;display:inline-flex;align-items:center;gap:5px;min-height:40px}.review-small .icon{width:17px;height:17px}.review-previous{border-top:1px solid var(--line);padding:12px 0}.review-previous p{white-space:pre-wrap;overflow-wrap:anywhere}.review-previous h3{font-size:14px}.review-status{font-size:13px;color:var(--accent);font-weight:650}.review-picker-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.review-picker-row input[type=time]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}.review-form-note{font-size:13px;color:var(--muted);margin:12px 0}.review-empty{color:var(--muted);padding:10px 0}.review-original{margin-top:16px}.review-original summary{cursor:pointer;color:var(--accent);font-weight:650;min-height:44px;display:flex;align-items:center}.review-original[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body><div class="shell"><header><div class="brand"><div class="mark" id="mark"></div>STOICKA PRAKTYKA</div><button class="icon-btn" id="settings" aria-label="Ustawienia"></button></header><main id="main"></main></div>
@@ -131,7 +134,7 @@ const defaults=[
 ["Co dzisiaj zrobiłem dobrze?",2],["Co mogłem zrobić lepiej?",2],["Gdzie pozwoliłem emocjom przejąć kontrolę?",2],["Czego nauczyłem się o sobie?",2],["Za co jestem wdzięczny?",2],["Co jutro zrobię inaczej?",2]
 ].map(([title,group],i)=>({id:"d"+i,title,group}));
 const library=[...ancient.map(([title,desc],i)=>({id:"a"+i,title,desc,cat:"Starożytność"})),...modern.map((title,i)=>({id:"m"+i,title,desc:"",cat:"Współczesność"})),...exerciseGroups.flatMap(([section,items],j)=>items.map(([title,desc],i)=>({id:"e"+j+"-"+i,title,desc,cat:"Ćwiczenia",section}))),...virtues.map(([title,desc,practice,examples,distinction,question],i)=>({id:"v"+i,title,desc,practice,examples,distinction,question,virtueIndex:i,cat:"Cnoty"})),...essence.map((title,i)=>({id:"s"+i,title,desc:"",cat:"Fundamenty"}))];
-const paths={reflect:'<path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8m-8 4h5"/>',temple:'<path d="M3 9 12 3l9 6H3Zm2 2h14M5 19h14M3 21h18M7 11v8m5-8v8m5-8v8"/>',today:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-14 5 3 3 6-6"/>',book:'<path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',pen:'<path d="M4 20h15M5 16l2-5L18 2l4 4L11 17l-6 2Z"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 4v6h6m3-3v5l4 2"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3-.8 2.4-2.4.8L3 9l2 2v2l-2 2 2.8 2.8 2.4.8.8 2.4h6l.8-2.4 2.4-.8L21 15l-2-2v-2l2-2-2.8-2.8-2.4-.8L15 3Z"/>',sunrise:'<path d="M3 18h18M5 14h2m10 0h2M12 3v3M5 6l2 2m12-2-2 2M8 14a4 4 0 1 1 8 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',check:'<path d="m5 12 4 4L19 6"/>'};
+const paths={review:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M4 5l2 2m14-2-2 2M8 21h8"/>',reflect:'<path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8m-8 4h5"/>',temple:'<path d="M3 9 12 3l9 6H3Zm2 2h14M5 19h14M3 21h18M7 11v8m5-8v8m5-8v8"/>',today:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-14 5 3 3 6-6"/>',book:'<path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',pen:'<path d="M4 20h15M5 16l2-5L18 2l4 4L11 17l-6 2Z"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 4v6h6m3-3v5l4 2"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m9 3-.8 2.4-2.4.8L3 9l2 2v2l-2 2 2.8 2.8 2.4.8.8 2.4h6l.8-2.4 2.4-.8L21 15l-2-2v-2l2-2-2.8-2.8-2.4-.8L15 3Z"/>',sunrise:'<path d="M3 18h18M5 14h2m10 0h2M12 3v3M5 6l2 2m12-2-2 2M8 14a4 4 0 1 1 8 0"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',check:'<path d="m5 12 4 4L19 6"/>'};
 const ico=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[n]+'</svg>';
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -140,9 +143,19 @@ function dayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).
 function dayObj(k){const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,12)}
 function shift(k,n){let d=dayObj(k);d.setDate(d.getDate()+n);return dayKey(d)}
 function nice(k){return dayObj(k).toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
-function fresh(){return {version:1,theme:"auto",template:clone(defaults),days:{},journal:{},favorites:[],custom:[],reflections:[]}}
+function fresh(){return {version:1,theme:"auto",template:clone(defaults),days:{},journal:{},favorites:[],custom:[],reflections:[],reviews:[]}}
 function validDate(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&dayKey(dayObj(k))===k}
 const reflectionFields=["title","situation","emotion","reaction","interpretation","facts","control","alternatives","action","conclusion","response"];
+const reviewQuestions=[
+ ["perspective","Czy nadal postrzegam tę sytuację tak samo?"],
+ ["emotions","Czy moje emocje zmieniły się z upływem czasu?"],
+ ["reaction","Jak zareagowałbym dzisiaj?"],
+ ["learning","Czego się od tamtego czasu nauczyłem?"],
+ ["attention","Co nadal wymaga mojej uwagi?"]
+];
+const reviewKeys=[...reviewQuestions.map(([key])=>key),"custom"];
+function validTime(t){return typeof t==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)}
+function validStamp(t){return typeof t==="string"&&Number.isFinite(Date.parse(t))}
 function validate(x){
  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
  const str=v=>typeof v==="string";
@@ -160,6 +173,8 @@ function validate(x){
  for(const [k,v] of Object.entries(x.journal))if(!validDate(k)||!obj(v)||!["morning","day","evening"].every(f=>str(v[f])))throw Error("Nieprawidłowy dziennik.");
  if(x.reflections===undefined)x.reflections=[];
  if(!Array.isArray(x.reflections)||!x.reflections.every(r=>obj(r)&&str(r.id)&&r.id.length<=150&&validDate(r.date)&&str(r.updated)&&Number.isFinite(Date.parse(r.updated))&&["past","future"].includes(r.mode)&&reflectionFields.every(f=>str(r[f])&&r[f].length<=(f==="response"?40000:f==="title"?160:10000)))||new Set(x.reflections.map(r=>r.id)).size!==x.reflections.length)throw Error("Nieprawidłowe rozmyślania.");
+ if(x.reviews===undefined)x.reviews=[];
+ if(!Array.isArray(x.reviews)||!x.reviews.every(r=>obj(r)&&str(r.id)&&r.id.length<=150&&obj(r.source)&&str(r.source.key)&&r.source.key.length<=500&&["answer","note","archived","reflection"].includes(r.source.kind)&&validDate(r.source.date)&&str(r.source.title)&&r.source.title.length<=1000&&str(r.source.text)&&r.source.text.length<=200000&&validDate(r.dueDate)&&validTime(r.dueTime)&&validStamp(r.createdAt)&&str(r.question)&&r.question.length<=1000&&obj(r.answers)&&reviewKeys.every(k=>str(r.answers[k])&&r.answers[k].length<=10000)&&(r.completedAt===null||validStamp(r.completedAt)))||new Set(x.reviews.map(r=>r.id)).size!==x.reviews.length)throw Error("Nieprawidłowe powroty do refleksji.");
  return x;
 }
 let state=fresh(), storageFailure=false, invalidStored=false;
@@ -167,19 +182,19 @@ try{const raw=localStorage.getItem(KEY);if(raw)state=validate(JSON.parse(raw));}
 function save(){if(invalidStored){toast("Istniejące dane są nieczytelne. Zaimportuj poprawną kopię lub wyeksportuj bieżące dane.");return false}try{localStorage.setItem(KEY,JSON.stringify(state));storageFailure=false;return true}catch(e){storageFailure=true;toast("Nie udało się zapisać. Wyeksportuj kopię danych.");return false}}
 function virtueIndex(k){return Math.floor(Date.UTC(...[dayObj(k).getFullYear(),dayObj(k).getMonth(),dayObj(k).getDate()])/86400000)%4}
 function ensure(k){if(!state.days[k]){state.days[k]={tasks:clone(state.template),done:[],virtue:virtueIndex(k),answers:Object.create(null),archivedAnswers:[]};save()}return state.days[k]}
-let today=dayKey(),page="today",category="Cnoty",search="",journalDate=today,historyDate=null,reflectionId=null;
+let today=dayKey(),page="today",category="Cnoty",search="",journalDate=today,historyDate=null,reflectionId=null,reviewId=null;
 let toastTimer;
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),3200)}
 function uid(){return (globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2))}
 function applyTheme(){const dark=state.theme==="dark"||(state.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.querySelector('meta[name=theme-color]').content=dark?"#171f1b":"#f4f2e9"}
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
 function refreshDate(){const k=dayKey();if(k!==today){if(journalDate===today)journalDate=k;today=k;ensure(today);if(page==="today"||page==="history"||page==="journal")render()}}
-setInterval(refreshDate,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDate()});window.addEventListener("focus",refreshDate);
-function navTo(p){const previous=page;page=p;historyDate=null;if(p==="journal"&&previous==="today")journalDate=dayKey();if(p==="reflections")reflectionId=null;render();window.scrollTo(0,0)}
+setInterval(refreshDate,1000);setInterval(refreshReviewHome,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshDate();refreshReviewHome()}});window.addEventListener("focus",()=>{refreshDate();refreshReviewHome()});
+function navTo(p){const previous=page;page=p;historyDate=null;if(p==="journal"&&previous==="today")journalDate=dayKey();if(p==="reflections")reflectionId=null;if(p==="reviews")reviewId=null;render();window.scrollTo(0,0)}
 const navItems=[["today","Dzisiaj","today"],["reflections","Rozmyślania","reflect"],["library","Biblioteka","book"],["journal","Dziennik","pen"],["history","Historia","history"],["favorites","Ulubione","star"]];
 const main=document.getElementById("main"),modal=document.getElementById("modal");
 function render(){applyTheme();document.getElementById("nav").innerHTML=navItems.map(([p,t,i])=>'<button data-nav="'+p+'" '+(page===p?'aria-current="page"':'')+'><span class="nav-icon">'+ico(i)+'</span>'+t+'</button>').join("");
- if(page==="today")renderToday();else if(page==="library"||page==="favorites")renderLibrary();else if(page==="journal")renderJournal();else if(page==="reflections")renderReflections();else if(page==="history")renderHistory();else renderSettings();
+ if(page==="today")renderToday();else if(page==="library"||page==="favorites")renderLibrary();else if(page==="journal")renderJournal();else if(page==="reflections")renderReflections();else if(page==="history")renderHistory();else if(page==="reviews")renderReviews();else renderSettings();
 }
 function heading(title,sub){return '<h1>'+title+'</h1><p class="sub">'+sub+'</p>'}
 function progress(d){let n=d.tasks.filter(t=>d.done.includes(t.id)).length;return [n,d.tasks.length,d.tasks.length?Math.round(n/d.tasks.length*100):0]}
@@ -196,10 +211,10 @@ function taskGroups(d,readonly=false){
   }).join(""):'<p class="muted" style="padding:0 0 15px">Brak ćwiczeń</p>')+'</section>'
  }).join("");
 }
-function archivedAnswers(d){return d.archivedAnswers.length?'<section class="panel top-space"><h2>Odpowiedzi z usuniętych pytań</h2>'+d.archivedAnswers.map(a=>'<div class="archive-answer"><h3>'+esc(a.title)+'</h3><p>'+esc(a.answer)+'</p></div>').join("")+'</section>':""}
+function archivedAnswers(d,reviewDate=null){return d.archivedAnswers.length?'<section class="panel top-space"><h2>Odpowiedzi z usuniętych pytań</h2>'+d.archivedAnswers.map((a,i)=>'<div class="archive-answer"><h3>'+esc(a.title)+'</h3><p>'+esc(a.answer)+'</p>'+(reviewDate?reviewSourceButton("archived",String(i),reviewDate):"")+'</div>').join("")+'</section>':""}
 function writeAnswer(day,id,value){const d=state.days[day];if(!d||!d.tasks.some(t=>t.id===id))return false;if(value.length>10000)value=value.slice(0,10000);if(value)d.answers[id]=value;else delete d.answers[id];return save()}
 function renderToday(){const d=ensure(today),v=virtues[d.virtue],[n,total,pct]=progress(d);main.innerHTML='<div class="eyebrow">'+nice(today)+'</div>'+heading("Codzienna praktyka","Dobre życie zaczyna się od jednego świadomego działania.")+
-'<section class="panel hero"><div><div class="eyebrow">Cnota dnia</div><div class="virtue">'+v[0]+'</div><p class="virtue-hero-definition">'+v[1]+'</p><p>'+v[2]+'</p><div class="virtue-hero-actions"><button class="btn ghost" data-action="virtue">Zmień cnotę '+ico("right")+'</button><button class="btn ghost" data-action="virtueGuide">Czym są cnoty? '+ico("right")+'</button></div></div><svg class="sunburst" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>'+Array.from({length:16},(_,i)=>'<path d="M50 6V16" stroke="currentColor" transform="rotate('+i*22.5+' 50 50)"/>').join("")+'<path d="M50 40v20M40 50h20" stroke="currentColor" opacity=".8"/></svg></section>'+
+'<section class="panel hero"><div><div class="eyebrow">Cnota dnia</div><div class="virtue">'+v[0]+'</div><p class="virtue-hero-definition">'+v[1]+'</p><p>'+v[2]+'</p><div class="virtue-hero-actions"><button class="btn ghost" data-action="virtue">Zmień cnotę '+ico("right")+'</button><button class="btn ghost" data-action="virtueGuide">Czym są cnoty? '+ico("right")+'</button></div></div><svg class="sunburst" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-dasharray="2 3"/>'+Array.from({length:16},(_,i)=>'<path d="M50 6V16" stroke="currentColor" transform="rotate('+i*22.5+' 50 50)"/>').join("")+'<path d="M50 40v20M40 50h20" stroke="currentColor" opacity=".8"/></svg></section><div id="reviewHome">'+reviewHomeHTML()+'</div>'+
 '<div class="section-head"><h2>Moja checklista</h2><button class="btn ghost" data-action="edit">Edytuj</button></div><div class="progress"><div class="track" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div class="fill" style="width:'+pct+'%"></div></div><span>'+n+' z '+total+'</span></div><p class="tiny" style="margin-bottom:14px">Nowa lista każdego dnia. Nie musisz robić wszystkiego.</p><p class="tiny answer-count" id="answerCount">Odpowiedzi: '+answeredCount(d)+' z '+total+'</p>'+taskGroups(d)+'<div class="ref-actions"><button class="btn secondary full" data-action="newReflection">'+ico("reflect")+' Nowe rozmyślanie</button><button class="btn secondary full" data-action="openTodayJournal">'+ico("pen")+' Otwórz dziennik dnia</button></div>';
 }
 function allItems(){return [...library,...state.custom]}
@@ -222,21 +237,21 @@ function updateEntries(){const q=search.trim().toLocaleLowerCase("pl");const fav
  document.getElementById("entries").innerHTML=html}
 function journal(k){return state.journal[k]||{morning:"",day:"",evening:""}}
 function openJournalDate(k){if(!validDate(k)||k>dayKey())return;page="journal";journalDate=k;historyDate=null;render();window.scrollTo(0,0)}
-function journalAnswers(d,group){return d?d.tasks.filter(t=>t.group===group&&answerFor(d,t.id).trim()).map(t=>({title:t.title,answer:answerFor(d,t.id)})):[]}
+function journalAnswers(d,group){return d?d.tasks.filter(t=>t.group===group&&answerFor(d,t.id).trim()).map(t=>({id:t.id,title:t.title,answer:answerFor(d,t.id)})):[]}
 function renderJournal(){
  const j=journal(journalDate),d=state.days[journalDate];
  const sections=[["morning","sunrise","Poranek","Dopisz myśli, plany lub intencje na dzień."],["day","sun","W ciągu dnia","Dopisz wydarzenia i obserwacje."],["evening","moon","Wieczór","Dopisz podsumowanie, wnioski lub wdzięczność."]];
  main.innerHTML=heading("Dziennik","Odpowiedzi z checklisty i dodatkowe refleksje w jednym miejscu.")+'<div class="date-nav"><button class="icon-btn" data-action="jprev" aria-label="Poprzedni dzień">'+ico("left")+'</button><input id="journalDate" type="date" aria-label="Data dziennika" max="'+today+'" value="'+journalDate+'"><button class="icon-btn" data-action="jnext" aria-label="Następny dzień" '+(journalDate>=today?"disabled":"")+'>'+ico("right")+'</button></div>'+
- '<div class="journal-overview"><div><p class="journal-date-heading">'+nice(journalDate)+'</p><p class="muted">Odpowiedzi z checklisty: '+(d?answeredCount(d):0)+'</p></div>'+(journalDate===today?'<button class="btn secondary" data-nav="today">'+ico("today")+' Checklista</button>':'<button class="btn secondary" data-action="openTodayJournal">Dzisiaj</button>')+'</div>'+
+ '<div class="journal-overview"><div><p class="journal-date-heading">'+nice(journalDate)+'</p><p class="muted">Odpowiedzi z checklisty: '+(d?answeredCount(d):0)+'</p></div>'+(journalDate===today?'<button class="btn secondary" data-nav="today">'+ico("today")+' Checklista</button>':'<button class="btn secondary" data-action="openTodayJournal">Dzisiaj</button>')+'</div><button class="btn secondary full journal-quick" data-nav="reviews">'+ico("review")+' Powroty do refleksji</button>'+
  sections.map(([key,i,title,hint],group)=>{
   const items=journalAnswers(d,group);
   return '<section class="panel journal-block"><h2>'+ico(i)+' '+title+'</h2>'+
-   (items.length?'<div class="journal-answers">'+items.map(a=>'<article class="journal-qa"><h3>'+esc(a.title)+'</h3><p>'+esc(a.answer)+'</p></article>').join("")+'</div>':'<p class="journal-empty">Brak zapisanych odpowiedzi z checklisty.</p>')+
-   '<div class="journal-addendum"><label class="field" for="journal-'+key+'">Dodatkowe notatki</label><textarea id="journal-'+key+'" data-journal="'+key+'" data-journal-day="'+journalDate+'" aria-label="Dodatkowe notatki: '+title+'" placeholder="'+hint+'">\n'+esc(j[key])+'</textarea></div></section>'
- }).join("")+(d?archivedAnswers(d):"")+'<p class="tiny" id="savedNote">Odpowiedzi aktualizują się automatycznie. Notatki zapisują się na tym urządzeniu.</p>';
+   (items.length?'<div class="journal-answers">'+items.map(a=>'<article class="journal-qa"><h3>'+esc(a.title)+'</h3><p>'+esc(a.answer)+'</p>'+reviewSourceButton('answer',a.id,journalDate)+'</article>').join("")+'</div>':'<p class="journal-empty">Brak zapisanych odpowiedzi z checklisty.</p>')+
+   '<div class="journal-addendum"><label class="field" for="journal-'+key+'">Dodatkowe notatki</label><textarea id="journal-'+key+'" data-journal="'+key+'" data-journal-day="'+journalDate+'" aria-label="Dodatkowe notatki: '+title+'" placeholder="'+hint+'">\n'+esc(j[key])+'</textarea>'+reviewSourceButton('note',key,journalDate)+'</div></section>'
+ }).join("")+(d?archivedAnswers(d,journalDate):"")+'<p class="tiny" id="savedNote">Odpowiedzi aktualizują się automatycznie. Notatki zapisują się na tym urządzeniu.</p>';
 }
 function renderHistory(){main.innerHTML=heading("Historia","Zauważaj postęp, nie oceniaj siebie przez liczby.");if(historyDate){const d=state.days[historyDate],j=journal(historyDate);main.innerHTML+='<button class="btn ghost top-space" data-action="historyBack">'+ico("left")+' Wszystkie dni</button><div class="section-head"><h2>'+nice(historyDate)+'</h2></div><button class="btn secondary full journal-quick" data-open-journal="'+historyDate+'">'+ico("pen")+' Otwórz dziennik tego dnia</button>'+(d?'<div class="notice">Cnota: '+virtues[d.virtue][0]+' · '+progress(d)[0]+' z '+progress(d)[1]+' wykonanych · Odpowiedzi: '+answeredCount(d)+'</div><div class="history-details">'+taskGroups(d,true)+'</div>'+archivedAnswers(d):'')+(['morning','day','evening'].some(k=>j[k].trim())?'<div class="panel"><h2>Notatki</h2>'+[['morning','Poranek'],['day','W ciągu dnia'],['evening','Wieczór']].filter(([k])=>j[k].trim()).map(([k,t])=>'<div class="top-space"><h3>'+t+'</h3><p style="white-space:pre-wrap">'+esc(j[k])+'</p></div>').join("")+'</div>':'');return}
- const keys=[...new Set([...Object.keys(state.days),...Object.keys(state.journal)])].sort().reverse();main.innerHTML+='<div class="section-head"><h2>Zapisane dni</h2><span class="muted">'+keys.length+'</span></div><section class="panel">'+(keys.length?keys.map(k=>{const d=state.days[k],p=d?progress(d):[0,0,0];return '<div class="history-row"><button data-history="'+k+'"><strong>'+nice(k)+'</strong><div class="muted">'+(d?virtues[d.virtue][0]+' · '+p[0]+'/'+p[1]+' · Odpowiedzi: '+(answeredCount(d)+d.archivedAnswers.length):'Dziennik')+'</div></button><div class="track"><div class="fill" style="width:'+p[2]+'%"></div></div>'+ico("right")+'</div>'}).join(""):'<p class="empty">Historia pojawi się po rozpoczęciu praktyki.</p>')+'</section>'+(state.reflections.length?'<div class="section-head"><h2>Rozmyślania</h2></div><section class="panel ref-list">'+refEntries()+'</section>':'')}
+ const keys=[...new Set([...Object.keys(state.days),...Object.keys(state.journal)])].sort().reverse();main.innerHTML+='<button class="btn secondary full top-space" data-nav="reviews">'+ico("review")+' Powroty do refleksji</button><div class="section-head"><h2>Zapisane dni</h2><span class="muted">'+keys.length+'</span></div><section class="panel">'+(keys.length?keys.map(k=>{const d=state.days[k],p=d?progress(d):[0,0,0];return '<div class="history-row"><button data-history="'+k+'"><strong>'+nice(k)+'</strong><div class="muted">'+(d?virtues[d.virtue][0]+' · '+p[0]+'/'+p[1]+' · Odpowiedzi: '+(answeredCount(d)+d.archivedAnswers.length):'Dziennik')+'</div></button><div class="track"><div class="fill" style="width:'+p[2]+'%"></div></div>'+ico("right")+'</div>'}).join(""):'<p class="empty">Historia pojawi się po rozpoczęciu praktyki.</p>')+'</section>'+(state.reflections.length?'<div class="section-head"><h2>Rozmyślania</h2></div><section class="panel ref-list">'+refEntries()+'</section>':'')}
 function makeReflection(mode="past"){
  const r={id:"r-"+uid(),date:dayKey(),updated:new Date().toISOString(),mode};
  for(const f of reflectionFields)r[f]="";
@@ -250,7 +265,7 @@ function refEntries(){return [...state.reflections].sort((a,b)=>b.updated.locale
 function refField(r,key,label,placeholder,rows=3){return '<label class="field" for="ref-'+key+'">'+label+'</label><textarea rows="'+rows+'" id="ref-'+key+'" data-ref-field="'+key+'" maxlength="'+(key==="response"?40000:10000)+'" placeholder="'+esc(placeholder)+'">\n'+esc(r[key])+'</textarea>'}
 function renderReflections(){
  const r=currentReflection();
- if(!r){main.innerHTML=heading("Rozmyślania","Spójrz na sytuację z innej perspektywy.")+'<button class="btn full top-space" data-action="newReflection">'+ico("plus")+' Nowe rozmyślanie</button><div class="section-head"><h2>Moje rozmyślania</h2><span class="muted">'+state.reflections.length+'</span></div><section class="panel ref-list">'+(state.reflections.length?refEntries():'<p class="empty">Tu pojawią się twoje zapisane sytuacje i refleksje.</p>')+'</section>';return}
+ if(!r){main.innerHTML=heading("Rozmyślania","Spójrz na sytuację z innej perspektywy.")+'<button class="btn full top-space" data-action="newReflection">'+ico("plus")+' Nowe rozmyślanie</button><button class="btn secondary full top-space" data-nav="reviews">'+ico("review")+' Powroty do refleksji</button><div class="section-head"><h2>Moje rozmyślania</h2><span class="muted">'+state.reflections.length+'</span></div><section class="panel ref-list">'+(state.reflections.length?refEntries():'<p class="empty">Tu pojawią się twoje zapisane sytuacje i refleksje.</p>')+'</section>';return}
  main.innerHTML='<button class="btn ghost" data-action="refBack">'+ico("left")+' Wszystkie rozmyślania</button><div class="eyebrow top-space">'+nice(r.date)+'</div>'+heading("Rozmyślanie","Przyjrzyj się sytuacji bez oceniania siebie.")+
  '<section class="panel reflection-panel"><h2>Sytuacja</h2><div class="reflection-mode" role="group" aria-label="Tryb rozmyślania"><button data-ref-mode="future" aria-pressed="'+(r.mode==="future")+'" class="'+(r.mode==="future"?"active":"")+'">Jak postąpić?</button><button data-ref-mode="past" aria-pressed="'+(r.mode==="past")+'" class="'+(r.mode==="past"?"active":"")+'">Oceń moją reakcję</button></div>'+
  '<label class="field" for="ref-title">Tytuł (opcjonalnie)</label><input id="ref-title" data-ref-field="title" type="text" maxlength="160" placeholder="Krótka nazwa sytuacji" value="'+esc(r.title)+'">'+
@@ -265,7 +280,7 @@ function renderReflections(){
  refField(r,"action","Jak postąpić zgodnie z wartościami?","Jaki mały krok mogę podjąć, kierując się mądrością, odwagą, sprawiedliwością lub umiarkowaniem?")+'</details></section>'+
  '<section class="panel reflection-panel"><h2>Konsultacja z ChatGPT</h2><p class="muted">Skopiuj swoje odpowiedzi wraz z instrukcją analizy. Dopiero ty decydujesz, co wkleisz do czatu.</p><div class="ref-actions"><button class="btn full" data-action="copyReflection" '+(!r.situation.trim()?"disabled":"")+'>'+ico("reflect")+' Kopiuj konsultację</button><button class="btn secondary full" data-action="previewReflection" '+(!r.situation.trim()?"disabled":"")+'>Podgląd pytania</button><a class="btn secondary full" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Otwórz ChatGPT '+ico("right")+'</a></div>'+
  refField(r,"response","Odpowiedź ChatGPT","Po rozmowie wklej tutaj otrzymaną analizę.",6)+'</section>'+
- '<section class="panel reflection-panel"><h2>Wnioski na przyszłość</h2>'+refField(r,"conclusion","Co chcę zapamiętać?","Zapisz wnioski lub wróć do tej sytuacji później.")+'</section><div class="ref-footer"><span class="tiny" id="reflectionSave">Zapis automatyczny na urządzeniu.</span><button class="btn danger" data-action="deleteReflection">Usuń</button></div>';
+ '<section class="panel reflection-panel"><h2>Wnioski na przyszłość</h2>'+refField(r,"conclusion","Co chcę zapamiętać?","Zapisz wnioski lub wróć do tej sytuacji później.")+'</section><div class="review-actions">'+reviewSourceButton('reflection',r.id,r.date,true)+'</div><div class="ref-footer"><span class="tiny" id="reflectionSave">Zapis automatyczny na urządzeniu.</span><button class="btn danger" data-action="deleteReflection">Usuń</button></div>';
 }
 function setReflectionField(key,value){const r=currentReflection();if(!r||!reflectionFields.includes(key))return false;r[key]=String(value).slice(0,key==="response"?40000:key==="title"?160:10000);r.updated=new Date().toISOString();return save()}
 function reflectionPrompt(r){
@@ -276,7 +291,104 @@ function showReflectionPrompt(r,message="Sprawdź treść przed skopiowaniem."){
  openModal(modalTitle("Treść konsultacji")+'<p class="muted top-space">'+esc(message)+'</p><textarea id="refPrompt" class="prompt-text top-space" readonly aria-label="Treść konsultacji">\n'+esc(reflectionPrompt(r))+'</textarea><button class="btn full top-space" data-action="selectPrompt">Zaznacz tekst do skopiowania</button><a class="btn secondary full top-space" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Otwórz ChatGPT</a>');
 }
 async function copyReflection(){const r=currentReflection();if(!r||!r.situation.trim())return;const prompt=reflectionPrompt(r);try{if(!navigator.clipboard?.writeText)throw Error("clipboard");await navigator.clipboard.writeText(prompt);toast("Skopiowano konsultację. Otwórz ChatGPT i wklej tekst.")}catch(e){if(currentReflection()?.id===r.id)showReflectionPrompt(r,"Nie udało się skopiować automatycznie. Zaznacz tekst, wybierz Kopiuj, a następnie wklej w ChatGPT.")}}
-function renderSettings(){main.innerHTML=heading("Ustawienia","Dane pozostają w tej aplikacji na twoim urządzeniu.")+'<div class="panel top-space"><div class="settings-item"><h3>Wygląd</h3><label class="field" for="theme">Motyw</label><select id="theme"><option value="auto">Systemowy</option><option value="light">Jasny</option><option value="dark">Ciemny</option></select></div><div class="settings-item"><h3>Moja praktyka</h3><p class="muted">Dostosuj listę na dziś i kolejne dni.</p><button class="btn secondary" data-action="edit">Edytuj checklistę</button></div><div class="settings-item"><h3>Kopia zapasowa</h3><p class="muted">Eksport zawiera także odpowiedzi, rozmyślania i prywatny dziennik. Przechowuj go bezpiecznie. Import zastąpi bieżące dane po potwierdzeniu.</p><div class="row"><button class="btn secondary" data-action="export">Eksportuj JSON</button><button class="btn secondary" data-action="import">Importuj JSON</button></div></div><div class="settings-item"><h3>Instalacja i działanie offline</h3><p class="muted" id="offlineStatus">'+(location.protocol==="file:"?"To wersja testowa HTML. Pełny tryb PWA działa po udostępnieniu przez HTTPS lub localhost.":"Sprawdzanie gotowości offline…")+'</p><p class="muted">Na iPhonie otwórz stronę w Safari, wybierz Udostępnij → Dodaj do ekranu początkowego. Uruchom ikonę raz przy dostępie do internetu.</p></div></div><p class="tiny top-space">Wersja 1.4 · Bez logowania, reklam i analityki.</p>';document.getElementById("theme").value=state.theme;offlineStatus()}
+function reviewSourceButton(kind,id,date,full=false){
+ return '<button class="btn secondary '+(full?'full':'review-small')+'" data-review-source-kind="'+kind+'" data-review-source-id="'+esc(id)+'" data-review-source-date="'+esc(date)+'">'+ico("review")+' Wróć do tego wpisu</button>';
+}
+function makeReviewSource(kind,id,date){
+ if(!validDate(date))return null;
+ let title="",text="";
+ if(kind==="answer"){
+  const d=state.days[date],t=d?.tasks.find(t=>t.id===id);if(!t)return null;title=t.title;text=answerFor(d,id);
+ }else if(kind==="note"){
+  const names={morning:"Poranek",day:"W ciągu dnia",evening:"Wieczór"};if(!Object.prototype.hasOwnProperty.call(names,id))return null;title="Dodatkowe notatki — "+names[id];text=journal(date)[id];
+ }else if(kind==="archived"){
+  const index=Number(id);if(!Number.isInteger(index)||index<0)return null;const item=state.days[date]?.archivedAnswers[index];if(!item)return null;title=item.title;text=item.answer;
+ }else if(kind==="reflection"){
+  const r=state.reflections.find(x=>x.id===id);if(!r)return null;title=refTitle(r);
+  const fields=[["Sytuacja","situation"],["Emocje","emotion"],["Reakcja lub rozważane działanie","reaction"],["Interpretacja","interpretation"],["Fakty","facts"],["Granice kontroli","control"],["Inne interpretacje","alternatives"],["Działanie","action"],["Odpowiedź ChatGPT","response"],["Wnioski","conclusion"]];
+  text=fields.filter(([k,v])=>r[v].trim()).map(([k,v])=>k+": "+r[v]).join("\n\n");
+ }else return null;
+ if(!text.trim())return null;
+ return {key:JSON.stringify([kind,date,id]),kind,date,title:title.slice(0,1000),text:text.slice(0,200000)};
+}
+function reviewPresetDate(preset,base=dayKey()){
+ if(preset==="week")return shift(base,7);
+ const months=Number(preset);if(![1,2,3,6,12].includes(months))return base;
+ const d=dayObj(base),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return dayKey(d)
+}
+function reviewDue(r){const [y,m,d]=r.dueDate.split("-").map(Number),[h,mi]=r.dueTime.split(":").map(Number);return new Date(y,m-1,d,h,mi).getTime()}
+function reviewIsDue(r,now=Date.now()){return !r.completedAt&&reviewDue(r)<=now}
+function reviewDateLabel(r){return nice(r.dueDate)+" · "+r.dueTime}
+function currentReview(){return state.reviews.find(r=>r.id===reviewId)}
+let scheduleDraft=null;
+function showReviewSchedule(source,existing=null,question=""){
+ scheduleDraft={source:clone(source),existingId:existing?.id||null};
+ const date=existing?.dueDate||reviewPresetDate("2"),time=existing?.dueTime||"09:00";
+ openModal(modalTitle(existing?"Zmień termin":"Powrót do refleksji")+
+ '<p class="muted top-space">'+esc(source.title)+'</p><label class="field" for="reviewPreset">Kiedy wrócić?</label><select id="reviewPreset">'+[["week","Za tydzień"],["1","Za miesiąc"],["2","Za dwa miesiące"],["3","Za trzy miesiące"],["6","Za pół roku"],["12","Za rok"],["custom","Własny termin"]].map(([value,label])=>'<option value="'+value+'" '+(existing?value==="custom"?"selected":"":value==="2"?"selected":"")+'>'+label+'</option>').join("")+'</select>'+
+ '<div class="review-picker-row"><div><label class="field" for="reviewDate">Data</label><input id="reviewDate" type="date" min="'+dayKey()+'" value="'+esc(date)+'"></div><div><label class="field" for="reviewTime">Godzina</label><input id="reviewTime" type="time" value="'+esc(time)+'" required></div></div>'+
+ '<label class="field" for="reviewQuestion">Własne pytanie (opcjonalnie)</label><textarea id="reviewQuestion" maxlength="1000" placeholder="O co chcę zapytać siebie w przyszłości?">\n'+esc(existing?.question??question)+'</textarea><p class="review-form-note">Aplikacja pokaże powrót po nadejściu terminu. Po zapisaniu możesz dodatkowo pobrać przypomnienie do Kalendarza Apple.</p>'+
+ (existing?'<p class="review-form-note">Jeśli wcześniej dodałeś alarm do kalendarza, zmień go tam osobno.</p>':'')+'<button class="btn full top-space" data-action="saveReviewSchedule">Zapisz termin</button>');
+}
+function saveReviewSchedule(){
+ if(!scheduleDraft)return;
+ const date=document.getElementById("reviewDate").value,time=document.getElementById("reviewTime").value,question=document.getElementById("reviewQuestion").value.trim();
+ if(!validDate(date)||!validTime(time)||reviewDue({dueDate:date,dueTime:time})<=Date.now()){toast("Wybierz przyszłą datę i godzinę.");return}
+ const existing=state.reviews.find(r=>r.id===scheduleDraft.existingId);
+ let r;
+ if(existing&&!existing.completedAt){r=existing;r.dueDate=date;r.dueTime=time;r.question=question}
+ else {r={id:"review-"+uid(),source:clone(scheduleDraft.source),dueDate:date,dueTime:time,question,createdAt:new Date().toISOString(),completedAt:null,answers:Object.fromEntries(reviewKeys.map(k=>[k,""]))};state.reviews.push(r)}
+ const ok=save();scheduleDraft=null;modal.close();openReview(r.id);if(ok)toast("Termin zapisany. Opcjonalnie dodaj przypomnienie do kalendarza.");
+}
+function reviewHomeHTML(){
+ const due=state.reviews.filter(r=>reviewIsDue(r)).sort((a,b)=>reviewDue(a)-reviewDue(b));
+ const upcoming=state.reviews.filter(r=>!r.completedAt&&!reviewIsDue(r)).sort((a,b)=>reviewDue(a)-reviewDue(b));
+ return '<section class="panel review-home '+(due.length?'review-home-due':'')+'"><div class="row spread"><h3>'+ico("review")+' Powroty do refleksji</h3></div>'+
+ (due.length?'<p><strong>'+due.length+' do zrobienia</strong> · '+esc(due[0].source.title)+'</p><button class="btn full" data-nav="reviews">Zobacz powroty</button>':upcoming.length?'<p class="muted">Najbliższy: '+esc(reviewDateLabel(upcoming[0]))+'</p><button class="btn secondary full" data-nav="reviews">Zaplanowane powroty</button>':'<button class="btn ghost" data-nav="reviews">Zobacz historię i terminy '+ico("right")+'</button>')+'</section>';
+}
+function refreshReviewHome(){const el=document.getElementById("reviewHome");if(page==="today"&&el){const html=reviewHomeHTML();if(el.dataset.lastReviewHtml!==html){el.innerHTML=html;el.dataset.lastReviewHtml=html}}}
+function reviewListEntries(items){
+ return items.map(r=>'<button data-review-open="'+esc(r.id)+'"><div><strong>'+esc(r.source.title)+'</strong><p class="muted">'+(r.completedAt?'Wykonano: '+nice(dayKey(new Date(r.completedAt))):esc(reviewDateLabel(r)))+'</p><p class="tiny">Wpis: '+nice(r.source.date)+'</p></div>'+ico("right")+'</button>').join("");
+}
+function openReview(id){if(!state.reviews.some(r=>r.id===id))return;reviewId=id;page="reviews";render();window.scrollTo(0,0)}
+function renderedReviewAnswers(r,readonly){
+ const qs=[...reviewQuestions,...(r.question?[["custom",r.question]]:[])];
+ return qs.map(([key,label])=>readonly?(r.answers[key].trim()?'<div class="review-previous"><h3>'+esc(label)+'</h3><p>'+esc(r.answers[key])+'</p></div>':''):'<label class="field" for="review-answer-'+key+'">'+esc(label)+'</label><textarea id="review-answer-'+key+'" data-review-field="'+key+'" maxlength="10000" placeholder="Twoja dzisiejsza refleksja…">\n'+esc(r.answers[key])+'</textarea>').join("")
+}
+function renderReviews(){
+ const r=currentReview();
+ if(!r){
+  const due=state.reviews.filter(r=>reviewIsDue(r)).sort((a,b)=>reviewDue(a)-reviewDue(b)),upcoming=state.reviews.filter(r=>!r.completedAt&&!reviewIsDue(r)).sort((a,b)=>reviewDue(a)-reviewDue(b)),done=state.reviews.filter(r=>r.completedAt).sort((a,b)=>b.completedAt.localeCompare(a.completedAt));
+  main.innerHTML=heading("Powroty do refleksji","Wracaj do wcześniejszych wpisów i zauważaj zmiany w swoim podejściu.")+
+   '<div class="section-head"><h2>Do zrobienia</h2><span class="muted">'+due.length+'</span></div><section class="panel review-list">'+(due.length?reviewListEntries(due):'<p class="review-empty">Nie ma jeszcze powrotów do wykonania.</p>')+'</section>'+
+   '<div class="section-head"><h2>Zaplanowane</h2><span class="muted">'+upcoming.length+'</span></div><section class="panel review-list">'+(upcoming.length?reviewListEntries(upcoming):'<p class="review-empty">W Dzienniku lub Rozmyślaniach wybierz wpis i naciśnij „Wróć do tego wpisu”.</p>')+'</section>'+
+   '<div class="section-head"><h2>Historia powrotów</h2><span class="muted">'+done.length+'</span></div><section class="panel review-list">'+(done.length?reviewListEntries(done):'<p class="review-empty">Tutaj pojawią się zakończone refleksje.</p>')+'</section>';return;
+ }
+ const previous=state.reviews.filter(x=>x.source.key===r.source.key&&x.id!==r.id&&x.completedAt).sort((a,b)=>a.completedAt.localeCompare(b.completedAt));
+ const status=r.completedAt?"Zakończono: "+nice(dayKey(new Date(r.completedAt))):reviewIsDue(r)?"Czas wrócić do wpisu":"Zaplanowano na "+reviewDateLabel(r);
+ main.innerHTML='<button class="btn ghost" data-action="reviewBack">'+ico("left")+' Wszystkie powroty</button>'+heading("Powrót do refleksji",esc(status))+
+ '<section class="panel review-detail"><p class="review-status">Oryginalny wpis · '+nice(r.source.date)+'</p><h2>'+esc(r.source.title)+'</h2><div class="review-source">'+esc(r.source.text)+'</div></section>'+
+ (previous.length?'<section class="panel review-detail"><h2>Wcześniejsze powroty</h2>'+previous.map(x=>'<details class="review-original"><summary>'+nice(dayKey(new Date(x.completedAt)))+'</summary>'+renderedReviewAnswers(x,true)+'</details>').join("")+'</section>':'')+
+ '<section class="panel review-detail"><h2>'+(r.completedAt?"Moje odpowiedzi":"Jak widzę to teraz?")+'</h2>'+renderedReviewAnswers(r,!!r.completedAt)+(r.completedAt?'':'<p class="tiny top-space" id="reviewSaved">Zapis automatyczny na urządzeniu.</p><button class="btn full top-space" data-action="reviewComplete">Zakończ refleksję</button>')+'</section>'+
+ '<div class="review-actions">'+(r.completedAt?'<button class="btn full" data-action="reviewRepeat">'+ico("review")+' Zaplanuj kolejny powrót</button>':'<button class="btn secondary full" data-action="reviewReschedule">'+ico("review")+' Zmień termin / odłóż na później</button><button class="btn secondary full" data-action="reviewCalendar">'+ico("today")+' Pobierz przypomnienie do kalendarza (.ics)</button><p class="tiny">Otwórz lub udostępnij pobrany plik, dodaj wydarzenie do Kalendarza Apple i sprawdź ustawienie alertu. Plik nie zawiera treści twoich wpisów. Jeżeli iPhone nie pozwala dodać pliku, utwórz wydarzenie ręcznie na podany termin.</p>')+'<button class="btn danger full" data-action="reviewDelete">Usuń ten powrót</button></div>';
+}
+function completeReview(){
+ const r=currentReview();if(!r||r.completedAt)return;
+ const fields=reviewKeys.filter(k=>k!=="custom"||r.question);
+ if(!fields.some(k=>r.answers[k].trim())){toast("Zapisz przynajmniej jedną odpowiedź.");return}
+ r.completedAt=new Date().toISOString();const ok=save();renderReviews();window.scrollTo(0,0);if(ok)toast("Refleksja zapisana w historii.");
+}
+function calendarText(r){
+ const start=new Date(reviewDue(r)),end=new Date(start.getTime()+15*60000),format=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+ const uidPart=r.id.replace(/[^a-zA-Z0-9-]/g,"");
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Stoicka Praktyka//Powroty//PL","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+uidPart+"@stoicka-praktyka.local","DTSTAMP:"+format(new Date()),"DTSTART:"+format(start),"DTEND:"+format(end),"SUMMARY:Powrot do refleksji","DESCRIPTION:Otworz aplikacje i sprawdz liste powrotow.","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Powrot do refleksji","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+function exportReviewCalendar(r){
+ const url=URL.createObjectURL(new Blob([calendarText(r)],{type:"text/calendar;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="powrot-do-refleksji-"+r.dueDate+".ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Plik gotowy. Dodaj go do kalendarza i sprawdź alert.");
+}
+
+function renderSettings(){main.innerHTML=heading("Ustawienia","Dane pozostają w tej aplikacji na twoim urządzeniu.")+'<div class="panel top-space"><div class="settings-item"><h3>Wygląd</h3><label class="field" for="theme">Motyw</label><select id="theme"><option value="auto">Systemowy</option><option value="light">Jasny</option><option value="dark">Ciemny</option></select></div><div class="settings-item"><h3>Moja praktyka</h3><p class="muted">Dostosuj listę na dziś i kolejne dni.</p><button class="btn secondary" data-action="edit">Edytuj checklistę</button></div><div class="settings-item"><h3>Kopia zapasowa</h3><p class="muted">Eksport zawiera także odpowiedzi, rozmyślania, powroty do refleksji i prywatny dziennik. Przechowuj go bezpiecznie. Import zastąpi bieżące dane po potwierdzeniu.</p><div class="row"><button class="btn secondary" data-action="export">Eksportuj JSON</button><button class="btn secondary" data-action="import">Importuj JSON</button></div></div><div class="settings-item"><h3>Instalacja i działanie offline</h3><p class="muted" id="offlineStatus">'+(location.protocol==="file:"?"To wersja testowa HTML. Pełny tryb PWA działa po udostępnieniu przez HTTPS lub localhost.":"Sprawdzanie gotowości offline…")+'</p><p class="muted">Na iPhonie otwórz stronę w Safari, wybierz Udostępnij → Dodaj do ekranu początkowego. Uruchom ikonę raz przy dostępie do internetu.</p></div></div><p class="tiny top-space">Wersja 1.5 · Bez logowania, reklam i analityki.</p>';document.getElementById("theme").value=state.theme;offlineStatus()}
 function offlineStatus(){const el=document.getElementById("offlineStatus");if(!el||location.protocol==="file:")return;el.textContent=navigator.serviceWorker?.controller?"Tryb offline gotowy.":"Tryb offline będzie dostępny po pobraniu plików aplikacji.";if(!("serviceWorker" in navigator))el.textContent="Ta przeglądarka nie obsługuje trybu PWA."}
 function openModal(html){modal.innerHTML=html;if(!modal.open)modal.showModal()}
 function modalTitle(t){return '<div class="row spread"><h2>'+t+'</h2><button class="icon-btn" data-action="close" aria-label="Zamknij">'+ico("close")+'</button></div>'}
@@ -289,8 +401,10 @@ function updateTemplate(list){state.template=clone(list);const d=ensure(today);
 function addExercise(id){const t=allItems().find(t=>t.id===id);if(!t)return;openModal(modalTitle("Dodaj do checklisty")+'<p class="top-space">'+esc(t.title)+'</p><label class="field" for="addGroup">Pora dnia</label><select id="addGroup">'+groups.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join("")+'</select><button class="btn full top-space" data-confirm-add="'+esc(id)+'">Dodaj na każdy dzień</button>')}
 let editingCustom=null;function customExercise(id=null){editingCustom=id;openModal(modalTitle("Własne ćwiczenie")+'<label class="field" for="customTitle">Nazwa</label><input id="customTitle" type="text" maxlength="160" placeholder="Nazwa ćwiczenia"><label class="field" for="customDesc">Jak je wykonać?</label><textarea id="customDesc" maxlength="3000" placeholder="Krótka instrukcja"></textarea><label class="field" for="customGroup">Dodaj też do checklisty</label><select id="customGroup"><option value="-1">Tylko biblioteka</option>'+groups.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join("")+'</select><button class="btn full top-space" data-action="saveCustom">Zapisz ćwiczenie</button>');if(id){const t=state.custom.find(t=>t.id===id);document.getElementById("customTitle").value=t.title;document.getElementById("customDesc").value=t.desc}}
 function exportBackup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="stoicka-praktyka-"+today+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Kopia gotowa do zapisania.")}
-document.getElementById("backupFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>15e6)throw Error("Plik jest zbyt duży.");const imported=validate(JSON.parse(await f.text()));if(!confirm("Czy zastąpić wszystkie bieżące dane danymi z kopii zapasowej?"))return;state=imported;reflectionId=null;invalidStored=false;ensure(today);save();render();toast("Przywrócono kopię zapasową.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
-document.addEventListener("input",e=>{const t=e.target;if(t.id==="search"){search=t.value;updateEntries()}else if(t.hasAttribute("data-ref-field")){
+document.getElementById("backupFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>15e6)throw Error("Plik jest zbyt duży.");const imported=validate(JSON.parse(await f.text()));if(!confirm("Czy zastąpić wszystkie bieżące dane danymi z kopii zapasowej?"))return;state=imported;reflectionId=null;reviewId=null;invalidStored=false;ensure(today);save();render();toast("Przywrócono kopię zapasową.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="search"){search=t.value;updateEntries()}else if(t.hasAttribute("data-review-field")){
+ const r=currentReview(),key=t.dataset.reviewField;if(r&&!r.completedAt&&reviewKeys.includes(key)){r.answers[key]=t.value.slice(0,10000);const ok=save();const message=document.getElementById("reviewSaved");if(message)message.textContent=ok?"Zapisano na tym urządzeniu.":"Nie zapisano — wyeksportuj kopię."}
+ }else if(t.hasAttribute("data-ref-field")){
  const ok=setReflectionField(t.dataset.refField,t.value);const msg=document.getElementById("reflectionSave");if(msg)msg.textContent=ok?"Zapisano na tym urządzeniu.":"Nie zapisano — wyeksportuj kopię.";
  if(t.dataset.refField==="situation"){for(const b of main.querySelectorAll('[data-action="copyReflection"],[data-action="previewReflection"]'))b.disabled=!t.value.trim()}
  }else if(t.hasAttribute("data-answer")){
@@ -300,8 +414,12 @@ document.addEventListener("input",e=>{const t=e.target;if(t.id==="search"){searc
  details.querySelector(".answer-status").textContent=ok?"Zapisano na tym urządzeniu.":"Nie zapisano — wyeksportuj kopię.";
  const count=document.getElementById("answerCount");if(count&&state.days[day])count.textContent="Odpowiedzi: "+answeredCount(state.days[day])+" z "+state.days[day].tasks.length;
  }else if(t.hasAttribute("data-journal")){const k=t.dataset.journalDay||journalDate;const j=journal(k);j[t.dataset.journal]=t.value;state.journal[k]=j;const ok=save();document.getElementById("savedNote").textContent=ok?"Zapisano na tym urządzeniu.":"Nie zapisano — wyeksportuj kopię."}else if(t.hasAttribute("data-edit-title"))draft[+t.dataset.editTitle].title=t.value});
-document.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-task")&&!t.disabled){if(dayKey()!==today){refreshDate();return}const d=ensure(today);if(t.checked&&!d.done.includes(t.dataset.task))d.done.push(t.dataset.task);else if(!t.checked)d.done=d.done.filter(x=>x!==t.dataset.task);save();const [n,total,pct]=progress(d);main.querySelector(".fill").style.width=pct+"%";main.querySelector(".progress span").textContent=n+" z "+total;main.querySelector(".track").setAttribute("aria-valuenow",pct)}else if(t.id==="theme"){state.theme=t.value;save();applyTheme()}else if(t.id==="journalDate"){if(validDate(t.value)&&t.value<=today){journalDate=t.value;renderJournal()}}else if(t.hasAttribute("data-edit-group"))draft[+t.dataset.editGroup].group=+t.value});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="reviewPreset"){if(t.value!=="custom")document.getElementById("reviewDate").value=reviewPresetDate(t.value)}
+ else if(t.id==="reviewDate"){document.getElementById("reviewPreset").value="custom"}
+ else if(t.hasAttribute("data-task")&&!t.disabled){if(dayKey()!==today){refreshDate();return}const d=ensure(today);if(t.checked&&!d.done.includes(t.dataset.task))d.done.push(t.dataset.task);else if(!t.checked)d.done=d.done.filter(x=>x!==t.dataset.task);save();const [n,total,pct]=progress(d);main.querySelector(".fill").style.width=pct+"%";main.querySelector(".progress span").textContent=n+" z "+total;main.querySelector(".track").setAttribute("aria-valuenow",pct)}else if(t.id==="theme"){state.theme=t.value;save();applyTheme()}else if(t.id==="journalDate"){if(validDate(t.value)&&t.value<=today){journalDate=t.value;renderJournal()}}else if(t.hasAttribute("data-edit-group"))draft[+t.dataset.editGroup].group=+t.value});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(d.reviewSourceKind){const source=makeReviewSource(d.reviewSourceKind,d.reviewSourceId,d.reviewSourceDate);if(source)showReviewSchedule(source);else toast("Najpierw zapisz treść, do której chcesz wrócić.");return}
+ if(d.reviewOpen){openReview(d.reviewOpen);return}
  if(d.openJournal){openJournalDate(d.openJournal);return}if(d.refOpen){openReflection(d.refOpen);return}
  if(d.refMode){const r=currentReflection();if(r&&["past","future"].includes(d.refMode)){r.mode=d.refMode;r.updated=new Date().toISOString();save();renderReflections()}return}
  if(d.nav){search="";navTo(d.nav);return}if(b.id==="settings"){navTo("settings");return}if(d.cat){category=d.cat;search="";renderLibrary();return}
@@ -310,6 +428,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  if(d.remove!==undefined){draft.splice(+d.remove,1);drawEditor();return}if(d.move!==undefined){const i=+d.move,j=i+(+d.dir);if(j>=0&&j<draft.length){[draft[i],draft[j]]=[draft[j],draft[i]];drawEditor()}return}
  if(d.virtue!==undefined){ensure(today).virtue=+d.virtue;save();modal.close();renderToday();return}
  switch(d.action){
+ case "saveReviewSchedule":saveReviewSchedule();break;
+ case "reviewBack":reviewId=null;renderReviews();window.scrollTo(0,0);break;
+ case "reviewReschedule":{const r=currentReview();if(r&&!r.completedAt)showReviewSchedule(r.source,r);break}
+ case "reviewRepeat":{const r=currentReview();if(r&&r.completedAt)showReviewSchedule(r.source,null,r.question);break}
+ case "reviewComplete":completeReview();break;
+ case "reviewCalendar":{const r=currentReview();if(r&&!r.completedAt)exportReviewCalendar(r);break}
+ case "reviewDelete":{const r=currentReview();if(r&&confirm("Usunąć ten powrót i jego odpowiedzi? Wpis źródłowy pozostanie bez zmian. Jeśli dodałeś wydarzenie do kalendarza, usuń je osobno.")){state.reviews=state.reviews.filter(x=>x.id!==r.id);reviewId=null;save();renderReviews();toast("Usunięto powrót.")}break}
  case "virtueGuide":category="Cnoty";search="";navTo("library");break;
  case "openTodayJournal":openJournalDate(dayKey());break;
  case "newReflection":newReflection();break;
